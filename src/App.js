@@ -119,54 +119,54 @@ const maskValor = (v) => {
 };
 const unMaskValor = (v) => parseFloat(v.replace(/[^\d,]/g, "").replace(",", ".")) || 0;
 
-// ── Paleta Dark Premium + Neon Blue ──────────────────────────
-const C = {
-  bg:         "#060e24",        // azul escuro profundo
-  bgCard:     "#0c1a3a",        // cards — azul naval
-  bgCard2:    "#081428",        // inputs e cards secundários
-  bgHeader:   "#07102e",        // header
-  border:     "#1e3a6e",        // borda padrão
-  border2:    "#102050",        // borda sutil
-  blue:       "#2563ff",        // azul principal
-  blueBright: "#4d8aff",        // azul neon brilhante
-  blueLight:  "#7eb3ff",        // azul claro
-  blueDark:   "#1040cc",        // azul escuro
-  blueGlow:   "#2563ff35",      // glow azul
-  blueGlow2:  "#2563ff15",      // glow suave
-  neon:       "#00d4ff",        // ciano neon
-  neonGlow:   "#00d4ff30",      // glow ciano
-  white:      "#f0f6ff",        // branco levemente azulado
-  textLight:  "#cce0ff",
-  textMuted:  "#7aa0d4",
-  textDim:    "#3a5a8a",
-  success:    "#00e5a0",        // verde neon
-  successGlow:"#00e5a025",
-  warning:    "#ffb830",
-  warningGlow:"#ffb83025",
-  danger:     "#ff4d6a",
-  dangerGlow: "#ff4d6a25",
+// ── Temas ─────────────────────────────────────────────────────
+const THEMES = {
+  dark: {
+    bg:"#060e24", bgGrad:"linear-gradient(160deg,#0d1a3a 0%,#060e24 50%)",
+    bgCard:"rgba(255,255,255,0.05)", bgCard2:"#081428", bgHeader:"rgba(6,14,36,0.95)",
+    border:"rgba(77,138,255,0.15)", border2:"rgba(77,138,255,0.08)",
+    blue:"#2563ff", blueBright:"#4d8aff", blueLight:"#7eb3ff", blueDark:"#1040cc",
+    blueGlow:"#2563ff35", blueGlow2:"#2563ff12", neon:"#00d4ff",
+    white:"#f0f6ff", textLight:"#cce0ff", textMuted:"#7aa0d4", textDim:"#3a5a8a",
+    success:"#00e5a0", successGlow:"#00e5a020",
+    warning:"#ffb830", warningGlow:"#ffb83020",
+    danger:"#ff4d6a", dangerGlow:"#ff4d6a20",
+    cardShadow:"0 4px 24px rgba(0,0,0,0.25)", navBg:"rgba(7,16,46,0.96)",
+  },
+  light: {
+    bg:"#eef4ff", bgGrad:"linear-gradient(160deg,#ddeeff 0%,#f0f6ff 45%)",
+    bgCard:"rgba(255,255,255,0.80)", bgCard2:"rgba(255,255,255,0.95)", bgHeader:"rgba(240,246,255,0.95)",
+    border:"rgba(37,99,255,0.12)", border2:"rgba(37,99,255,0.07)",
+    blue:"#2563ff", blueBright:"#3b7aff", blueLight:"#2563ff", blueDark:"#1040cc",
+    blueGlow:"#2563ff25", blueGlow2:"#2563ff10", neon:"#0066ff",
+    white:"#060e24", textLight:"#1a2a4a", textMuted:"#5a7aa0", textDim:"#8aaad4",
+    success:"#059669", successGlow:"#05966915",
+    warning:"#d97706", warningGlow:"#d9770615",
+    danger:"#dc2626", dangerGlow:"#dc262615",
+    cardShadow:"0 4px 20px rgba(37,99,255,0.08)", navBg:"rgba(255,255,255,0.95)",
+  }
 };
 
-const STATUS = {
-  ativo:    { bg: "#00261a", text: "#00e5a0", border: "#00e5a030", label: "Ativo" },
-  expirado: { bg: "#260010", text: "#ff4d6a", border: "#ff4d6a30", label: "Expirado" },
+const makeStyles = (C) => ({
+  page:    { fontFamily:"'Roboto',sans-serif", background:C.bgGrad, minHeight:"100vh", color:C.white },
+  card:    { background:C.bgCard, border:`1px solid ${C.border}`, borderRadius:18, boxShadow:C.cardShadow, backdropFilter:"blur(12px)" },
+  input:   { width:"100%", background:C.bgCard2, border:`1px solid ${C.border}`, borderRadius:12, padding:"12px 14px", color:C.white, fontSize:15, outline:"none", boxSizing:"border-box", fontFamily:"'Roboto',sans-serif", transition:"border-color .2s" },
+  btnPri:  { background:`linear-gradient(135deg,${C.blueBright},${C.blueDark})`, color:"#fff", border:"none", borderRadius:12, padding:"12px 20px", fontSize:14, fontWeight:600, cursor:"pointer", fontFamily:"'Roboto',sans-serif", boxShadow:`0 4px 16px ${C.blueGlow}` },
+  btnSec:  { background:C.bgCard2, color:C.textMuted, border:`1px solid ${C.border}`, borderRadius:12, padding:"12px 20px", fontSize:14, cursor:"pointer", fontFamily:"'Roboto',sans-serif" },
+  btnSm:   { background:C.bgCard, border:`1px solid ${C.border2}`, borderRadius:10, padding:"6px 12px", fontSize:12, color:C.textMuted, cursor:"pointer", fontFamily:"'Roboto',sans-serif" },
+  btnWarn: { background:C.warningGlow, border:`1px solid ${C.warning}50`, borderRadius:10, padding:"6px 12px", fontSize:12, color:C.warning, cursor:"pointer", fontFamily:"'Roboto',sans-serif" },
+  btnWa:   { background:C.successGlow, border:`1px solid ${C.success}30`, borderRadius:10, padding:"6px 12px", fontSize:12, color:C.success, cursor:"pointer", fontFamily:"'Roboto',sans-serif" },
+  overlay: { position:"fixed", inset:0, background:"#00000088", backdropFilter:"blur(8px)", display:"flex", alignItems:"flex-end", justifyContent:"center", zIndex:200, padding:0, pointerEvents:"all" },
+});
+
+const STATUS_COLORS = {
+  dark:  { ativo:{bg:"#00261a",text:"#00e5a0",border:"#00e5a030"}, expirado:{bg:"#260010",text:"#ff4d6a",border:"#ff4d6a30"} },
+  light: { ativo:{bg:"#d1fae5",text:"#059669",border:"#05966930"}, expirado:{bg:"#fee2e2",text:"#dc2626",border:"#dc262630"} },
 };
 
 const getStatusSimples = (c) => diffDias(c.vencimento) >= 0 ? "ativo" : "expirado";
 const isDueToday = (c) => diffDias(c.vencimento) === 0;
 const isDueSoon  = (c) => { const d = diffDias(c.vencimento); return d > 0 && d <= 3; };
-
-const S = {
-  page:    { fontFamily: "'Roboto', sans-serif", background: C.bg, minHeight: "100vh", color: C.white },
-  card:    { background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 14, boxShadow: `0 2px 12px ${C.blueGlow2}` },
-  input:   { width: "100%", background: C.bgCard2, border: `1px solid ${C.border}`, borderRadius: 10, padding: "12px 14px", color: C.white, fontSize: 15, outline: "none", boxSizing: "border-box", fontFamily: "'Roboto', sans-serif", transition: "border-color .2s" },
-  btnPri:  { background: `linear-gradient(135deg, ${C.blueBright}, ${C.blueDark})`, color: "#fff", border: "none", borderRadius: 10, padding: "12px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Roboto', sans-serif", boxShadow: `0 2px 12px ${C.blueGlow}` },
-  btnSec:  { background: C.bgCard2, color: C.textMuted, border: `1px solid ${C.border}`, borderRadius: 10, padding: "12px 20px", fontSize: 14, cursor: "pointer", fontFamily: "'Roboto', sans-serif" },
-  btnSm:   { background: C.bgCard2, border: `1px solid ${C.border2}`, borderRadius: 8, padding: "6px 12px", fontSize: 12, color: C.textMuted, cursor: "pointer", fontFamily: "'Roboto', sans-serif" },
-  btnWarn: { background: C.warningGlow, border: `1px solid ${C.warning}50`, borderRadius: 8, padding: "6px 12px", fontSize: 12, color: C.warning, cursor: "pointer", fontFamily: "'Roboto', sans-serif" },
-  btnWa:   { background: "#00261a", border: `1px solid #00e5a030`, borderRadius: 8, padding: "6px 12px", fontSize: 12, color: "#00e5a0", cursor: "pointer", fontFamily: "'Roboto', sans-serif" },
-  overlay: { position: "fixed", inset: 0, background: "#00000088", backdropFilter: "blur(8px)", display: "flex", alignItems: "flex-end", justifyContent: "center", zIndex: 200, padding: 0, pointerEvents: "all" },
-};
 
 // ── WhatsApp ──────────────────────────────────────────────────
 function enviarWhatsApp(client, pagamento, tipo = "comprovante") {
@@ -388,7 +388,12 @@ export default function App() {
   const [servidores,    setServidores]    = useState([]);
   const [despesas,      setDespesas]      = useState([]);
   const [loading,       setLoading]       = useState(true);
-  const [user,          setUser]          = useState(undefined); // undefined = verificando, null = deslogado
+  const [user,          setUser]          = useState(undefined);
+  const [theme,         setTheme]         = useState(() => localStorage.getItem("ltv-theme") || "dark");
+
+  const C  = THEMES[theme];
+  const S  = makeStyles(C);
+  const STATUS = STATUS_COLORS[theme]; // undefined = verificando, null = deslogado
   const [view,          setView]          = useState("dashboard");
   const [search,        setSearch]        = useState("");
   const [filterStatus,    setFilterStatus]    = useState("todos");
@@ -442,7 +447,11 @@ export default function App() {
   }, [user]);
 
   // ── computed ──────────────────────────────────────────────
-  const mesAtual = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; };
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    localStorage.setItem("ltv-theme", next);
+  };
 
   const ativos        = clients.filter(c => c.ativo !== false);
   const dueToday      = ativos.filter(isDueToday);
@@ -749,7 +758,7 @@ export default function App() {
         @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
         @keyframes spin{to{transform:rotate(360deg)}}
         .fin{animation:fadeIn 0.2s ease both}
-        select option{background:${C.bgCard};color:${C.white}}
+        select option{background:${C.bgCard2};color:${C.white}}
         input::placeholder{color:${C.textDim}}
         button:active{opacity:0.8;transform:scale(0.97)}
         input:focus{border-color:${C.blueBright}!important;box-shadow:0 0 0 2px ${C.blueGlow}}
@@ -790,6 +799,11 @@ export default function App() {
                 ))}
               </nav>
             )}
+            {/* Theme toggle */}
+            <button onClick={toggleTheme} title={theme === "dark" ? "Modo claro" : "Modo escuro"}
+              style={{ background: C.bgCard, border: `1px solid ${C.border2}`, borderRadius: 8, padding: "7px 10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
             {/* Logout */}
             <button onClick={() => signOut(auth)} title="Sair"
               style={{ background: C.bgCard2, border: `1px solid ${C.border2}`, borderRadius: 8, padding: "7px 10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -1353,7 +1367,7 @@ export default function App() {
       {isMobile && (
         <nav style={{
           position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 100,
-          background: C.bgHeader, borderTop: `1px solid ${C.border}`,
+          background: C.navBg, borderTop: `1px solid ${C.border}`,
           display: "flex", justifyContent: "space-around", alignItems: "center", height: 62, padding: "0 4px",
           boxShadow: `0 -1px 20px ${C.blueGlow2}`
         }}>
