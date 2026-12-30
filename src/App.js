@@ -742,6 +742,28 @@ export default function App() {
     setDespForm({ nome: "", valor: "", tipo: "fixa", mes: "" });
   };
 
+  const baixarBackupMovimentacao = () => {
+    const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const linhas = [["Tipo","Cliente/Descrição","Valor","Data/Mês","Obs"]];
+    clients.forEach(c => (c.pagamentos || []).forEach(p => linhas.push(["Pagamento", c.nome, p.valor, p.data, p.obs || ""])));
+    despesas.forEach(d => linhas.push(["Despesa " + d.tipo, d.nome, d.valor, d.mes || "", ""]));
+    const csv = "\uFEFF" + linhas.map(l => l.map(esc).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `backup-movimentacao-${todayISO()}.csv`;
+    a.click();
+  };
+
+  const limparMovimentacao = async () => {
+    if (!window.confirm("Isso apaga TODOS os pagamentos e TODAS as despesas (créditos, fixas e avulsas). Clientes e servidores serão mantidos. Continuar?")) return;
+    if (window.prompt("Para confirmar, digite APAGAR:") !== "APAGAR") { alert("Cancelado."); return; }
+    try {
+      for (const c of clients) if ((c.pagamentos || []).length) await updateDoc(doc(db, "clientes", c.id), { pagamentos: [] });
+      for (const d of despesas) await deleteDoc(doc(db, "despesas", d.id));
+      alert("Movimentação apagada. Clientes e servidores foram mantidos.");
+    } catch (e) { alert("Erro ao apagar: " + e.message); }
+  };
+
   const deleteDespesa = async (id) => {
     if (window.confirm("Remover despesa?")) await deleteDoc(doc(db, "despesas", id));
   };
@@ -1325,6 +1347,17 @@ export default function App() {
                 </div>
               ))
             }
+          </div>
+        )}
+
+        {view === "financeiro" && (
+          <div style={{ ...S.card, padding: 16, marginTop: 20, borderColor: `${C.danger}40` }}>
+            <div style={{ fontWeight: 700, marginBottom: 6 }}>Limpar movimentação</div>
+            <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 12 }}>Apaga todos os pagamentos e despesas. Mantém clientes e servidores.</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button onClick={baixarBackupMovimentacao} style={S.btnSec}>Baixar backup (planilha)</button>
+              <button onClick={limparMovimentacao} style={{ ...S.btnSec, color: C.danger, borderColor: `${C.danger}60` }}>Apagar movimentação</button>
+            </div>
           </div>
         )}
 
