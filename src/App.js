@@ -361,6 +361,10 @@ function Login() {
   );
 }
 
+// Tema atual (atribuído a cada render do App; usado pelos componentes abaixo)
+let C = THEMES.dark;
+let S = makeStyles(C);
+
 // ── Componentes fora do App (evita remount a cada render) ────
 const Label = ({ children }) => (
   <label style={{ fontSize: 11, fontWeight: 500, color: C.textMuted, display: "block", marginBottom: 5, textTransform: "uppercase", letterSpacing: 1 }}>{children}</label>
@@ -391,8 +395,8 @@ export default function App() {
   const [user,          setUser]          = useState(undefined);
   const [theme,         setTheme]         = useState(() => localStorage.getItem("ltv-theme") || "dark");
 
-  const C  = THEMES[theme];
-  const S  = makeStyles(C);
+  C = THEMES[theme];
+  S = makeStyles(C);
   const STATUS = STATUS_COLORS[theme]; // undefined = verificando, null = deslogado
   const [view,          setView]          = useState("dashboard");
   const [search,        setSearch]        = useState("");
@@ -447,6 +451,11 @@ export default function App() {
   }, [user]);
 
   // ── computed ──────────────────────────────────────────────
+  const mesAtual = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+  };
+
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
